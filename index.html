@@ -15,6 +15,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23080D12'/%3E%3Cpath d='M6 21c3.5-3 6.5-3 10 0s6.5 3 10-1' stroke='%2338C6D6' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='11' r='3.2' fill='%23E87A45'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -70,10 +71,10 @@
 
       <nav class="nav-desktop" aria-label="Navegación principal">
         <a href="#historia">El lugar</a>
-        <a href="#recorrido">Galería</a>
         <a href="#agua">Piletas y spa</a>
         <a href="#alojamientos">Alojamientos</a>
-        <a href="#ubicacion">Ubicación</a>
+        <a href="#instagram">Instagram</a>
+        <a href="#ubicacion">Mapa</a>
       </nav>
 
       <div class="header-actions">
@@ -90,6 +91,7 @@
         <a href="#recorrido">Recorrido por el predio</a>
         <a href="#agua">Dos piletas y spa</a>
         <a href="#alojamientos">Lofts y aparts</a>
+        <a href="#instagram">Reels en Instagram</a>
         <a href="#ubicacion">Club House y mapa</a>
         <a href="#consulta" class="mobile-nav-accent">Consultar fechas por WhatsApp →</a>
       </div>
@@ -105,19 +107,19 @@
       <div class="hero-stage" id="heroStage">
         <!-- Scene 0: Google Flow live aerial video of Villa Carlos Paz & San Roque -->
         <div class="hero-slide is-active" data-slide="0">
-          <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/carlos-paz-city.webp" aria-label="Vista aérea animada de la costanera de Villa Carlos Paz y el lago San Roque">
+          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-label="Vista aérea animada de la costanera de Villa Carlos Paz y el lago San Roque">
             <source src="assets/carlos-paz-flow.mp4" type="video/mp4">
           </video>
         </div>
 
         <!-- Scene 1: Turquoise Costanera bay with cinematic pan -->
         <div class="hero-slide" data-slide="1">
-          <img class="hero-pan-a" src="assets/carlos-paz-costanera.webp" width="1198" height="897" alt="Bahía turquesa y costanera de Villa Carlos Paz sobre el lago San Roque" decoding="async">
+          <img class="hero-pan-a" src="assets/carlos-paz-costanera.webp" width="1198" height="897" alt="Bahía turquesa y costanera de Villa Carlos Paz sobre el lago San Roque" loading="lazy" decoding="async">
         </div>
 
         <!-- Scene 2: Wide aerial panorama of Lago San Roque & Sierras -->
         <div class="hero-slide" data-slide="2">
-          <img class="hero-pan-b" src="assets/carlos-paz-aerial.webp" width="1800" height="1013" alt="Panorámica aérea del lago San Roque, Villa del Lago y las sierras de Córdoba" decoding="async">
+          <img class="hero-pan-b" src="assets/carlos-paz-aerial.webp" width="1280" height="720" alt="Panorámica aérea del lago San Roque, Villa del Lago y las sierras de Córdoba" loading="lazy" decoding="async">
         </div>
 
         <!-- Scene 3: Seamless live video of real Costa Bonita terrace & hammock -->
@@ -271,36 +273,36 @@
       <div class="kinetic-track track-left" aria-label="Primera fila de fotos del complejo">
         <div class="kinetic-rail">
           <button class="tile-card" type="button" data-lb="assets/acceso-arco.webp" data-cap="Frente sobre Elpidio González 180 con arco de piedra, portón de madera y estacionamiento privado.">
-            <img src="assets/acceso-arco.webp" width="1248" height="832" alt="Arco de piedra de ingreso a Costa Bonita" loading="eager" decoding="async">
+            <img src="assets/acceso-arco.webp" width="960" height="640" alt="Arco de piedra de ingreso a Costa Bonita" loading="lazy" decoding="async">
             <span>Arco de ingreso</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/recepcion-cascada.webp" data-cap="Recepción Bienvenidos, cascada de piedra y entrada al Club House.">
-            <img src="assets/recepcion-cascada.webp" width="1248" height="832" alt="Recepción con cascada de piedra y patio" loading="eager" decoding="async">
+            <img src="assets/recepcion-cascada.webp" width="960" height="640" alt="Recepción con cascada de piedra y patio" loading="lazy" decoding="async">
             <span>Recepción y cascada</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/sendero-lago.webp" data-cap="Sendero verde bajando hacia el deck de paja y el lago.">
-            <img src="assets/sendero-lago.webp" width="864" height="1152" alt="Escalones entre vegetación rumbo al lago" loading="eager" decoding="async">
+            <img src="assets/sendero-lago.webp" width="720" height="960" alt="Escalones entre vegetación rumbo al lago" loading="lazy" decoding="async">
             <span>Sendero al lago</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/solarium-lago.webp" data-cap="Solárium abierto con reposeras mirando el lago San Roque y las sierras.">
-            <img src="assets/solarium-lago.webp" width="864" height="1152" alt="Solárium con reposeras blancas frente al lago" loading="eager" decoding="async">
+            <img src="assets/solarium-lago.webp" width="720" height="960" alt="Solárium con reposeras blancas frente al lago" loading="lazy" decoding="async">
             <span>Solárium abierto</span>
           </button>
           <!-- Duplicate for seamless infinite loop -->
           <button class="tile-card" type="button" data-lb="assets/acceso-arco.webp" data-cap="Frente sobre Elpidio González 180 con arco de piedra, portón de madera y estacionamiento privado." tabindex="-1">
-            <img src="assets/acceso-arco.webp" width="1248" height="832" alt="" loading="eager" decoding="async">
+            <img src="assets/acceso-arco.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
             <span>Arco de ingreso</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/recepcion-cascada.webp" data-cap="Recepción Bienvenidos, cascada de piedra y entrada al Club House." tabindex="-1">
-            <img src="assets/recepcion-cascada.webp" width="1248" height="832" alt="" loading="eager" decoding="async">
+            <img src="assets/recepcion-cascada.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
             <span>Recepción y cascada</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/sendero-lago.webp" data-cap="Sendero verde bajando hacia el deck de paja y el lago." tabindex="-1">
-            <img src="assets/sendero-lago.webp" width="864" height="1152" alt="" loading="eager" decoding="async">
+            <img src="assets/sendero-lago.webp" width="720" height="960" alt="" loading="lazy" decoding="async">
             <span>Sendero al lago</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/solarium-lago.webp" data-cap="Solárium abierto con reposeras mirando el lago San Roque y las sierras." tabindex="-1">
-            <img src="assets/solarium-lago.webp" width="864" height="1152" alt="" loading="eager" decoding="async">
+            <img src="assets/solarium-lago.webp" width="720" height="960" alt="" loading="lazy" decoding="async">
             <span>Solárium abierto</span>
           </button>
         </div>
@@ -310,36 +312,36 @@
       <div class="kinetic-track track-right" aria-label="Segunda fila de fotos del complejo">
         <div class="kinetic-rail">
           <button class="tile-card" type="button" data-lb="assets/umbrella.webp" data-cap="Deck de madera con sombrilla de paja frente al lago San Roque.">
-            <img src="assets/umbrella.webp" width="1620" height="911" alt="Deck con sombrilla de paja y lago" loading="eager" decoding="async">
+            <img src="assets/umbrella.webp" width="960" height="540" alt="Deck con sombrilla de paja y lago" loading="lazy" decoding="async">
             <span>Deck y sombrilla</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/vista.webp" data-cap="Ventanal interior con cortinas blancas y mesa frente al lago San Roque.">
-            <img src="assets/vista.webp" width="1296" height="1620" alt="Ventanal interior con vista al lago" loading="eager" decoding="async">
+            <img src="assets/vista.webp" width="768" height="960" alt="Ventanal interior con vista al lago" loading="lazy" decoding="async">
             <span>Ventanal al lago</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/club-house-merienda.webp" data-cap="Meriendas con medialunas y facturas en el salón del Club House.">
-            <img src="assets/club-house-merienda.webp" width="1620" height="1215" alt="Bandejas de medialunas y facturas en Club House" loading="eager" decoding="async">
+            <img src="assets/club-house-merienda.webp" width="960" height="720" alt="Bandejas de medialunas y facturas en Club House" loading="lazy" decoding="async">
             <span>Club House</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/spa.webp" data-cap="Sala de descanso del spa con camastros de madera y ventanales.">
-            <img src="assets/spa.webp" width="1620" height="1215" alt="Sala de relax del spa con camastros de madera" loading="eager" decoding="async">
+            <img src="assets/spa.webp" width="960" height="720" alt="Sala de relax del spa con camastros de madera" loading="lazy" decoding="async">
             <span>Sector relax &amp; spa</span>
           </button>
           <!-- Duplicate for seamless infinite loop -->
           <button class="tile-card" type="button" data-lb="assets/umbrella.webp" data-cap="Deck de madera con sombrilla de paja frente al lago San Roque." tabindex="-1">
-            <img src="assets/umbrella.webp" width="1620" height="911" alt="" loading="eager" decoding="async">
+            <img src="assets/umbrella.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
             <span>Deck y sombrilla</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/vista.webp" data-cap="Ventanal interior con cortinas blancas y mesa frente al lago San Roque." tabindex="-1">
-            <img src="assets/vista.webp" width="1296" height="1620" alt="" loading="eager" decoding="async">
+            <img src="assets/vista.webp" width="768" height="960" alt="" loading="lazy" decoding="async">
             <span>Ventanal al lago</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/club-house-merienda.webp" data-cap="Meriendas con medialunas y facturas en el salón del Club House." tabindex="-1">
-            <img src="assets/club-house-merienda.webp" width="1620" height="1215" alt="" loading="eager" decoding="async">
+            <img src="assets/club-house-merienda.webp" width="960" height="720" alt="" loading="lazy" decoding="async">
             <span>Club House</span>
           </button>
           <button class="tile-card" type="button" data-lb="assets/spa.webp" data-cap="Sala de descanso del spa con camastros de madera y ventanales." tabindex="-1">
-            <img src="assets/spa.webp" width="1620" height="1215" alt="" loading="eager" decoding="async">
+            <img src="assets/spa.webp" width="960" height="720" alt="" loading="lazy" decoding="async">
             <span>Sector relax &amp; spa</span>
           </button>
         </div>
@@ -522,24 +524,82 @@
     </section>
 
     <!-- ====================================================================
-         7. CLUB HOUSE + UBICACIÓN EN VILLA DEL LAGO
+         7. INSTAGRAM REELS NATIVO (@costabonita.apartspa) — ZERO HEAVY EMBED
+         ==================================================================== -->
+    <section class="section ig-section" id="instagram" aria-labelledby="igTitle">
+      <div class="shell">
+        <div class="ig-head reveal-up">
+          <div>
+            <p class="eyebrow-cyan">EN VIVO EN INSTAGRAM</p>
+            <h2 id="igTitle">Mirá el complejo real en <em>@costabonita.apartspa.</em></h2>
+          </div>
+          <a class="btn btn-glass" href="https://www.instagram.com/costabonita.apartspa/" target="_blank" rel="noopener">Seguir en Instagram ↗</a>
+        </div>
+
+        <div class="ig-grid">
+          <a class="ig-card reveal-up" href="https://www.instagram.com/costabonita.apartspa/reel/DX7t0T-PHO3/" target="_blank" rel="noopener" aria-label="Ver Reel del Loft 101 en Instagram">
+            <img src="assets/loft-ventana.webp" width="720" height="960" alt="Reel oficial del Loft 101 de Costa Bonita" loading="lazy" decoding="async">
+            <span class="ig-badge" aria-hidden="true">▶ Reel</span>
+            <div class="ig-meta">
+              <strong>Loft 101 · Recorrido</strong>
+              <span>@costabonita.apartspa</span>
+            </div>
+          </a>
+
+          <a class="ig-card reveal-up" style="--stagger: 0.06s" href="https://www.instagram.com/costabonita.apartspa/reel/DXmdfZLkVHk/" target="_blank" rel="noopener" aria-label="Ver Reel del Loft 201 en Instagram">
+            <img src="assets/vista.webp" width="768" height="960" alt="Reel oficial del Loft 201 con vista al lago" loading="lazy" decoding="async">
+            <span class="ig-badge" aria-hidden="true">▶ Reel</span>
+            <div class="ig-meta">
+              <strong>Loft 201 · Vista al lago</strong>
+              <span>@costabonita.apartspa</span>
+            </div>
+          </a>
+
+          <a class="ig-card reveal-up" style="--stagger: 0.12s" href="https://www.instagram.com/costabonita.apartspa/reel/Df-ZbFWvOh8/" target="_blank" rel="noopener" aria-label="Ver Reel del despertar frente al lago en Instagram">
+            <img src="assets/terraza-hamaca.webp" width="768" height="960" alt="Reel oficial frente al lago San Roque" loading="lazy" decoding="async">
+            <span class="ig-badge" aria-hidden="true">▶ Reel</span>
+            <div class="ig-meta">
+              <strong>Despertar en el San Roque</strong>
+              <span>@costabonita.apartspa</span>
+            </div>
+          </a>
+
+          <a class="ig-card reveal-up" style="--stagger: 0.18s" href="https://www.instagram.com/costabonita.apartspa/" target="_blank" rel="noopener" aria-label="Abrir perfil completo de Costa Bonita en Instagram">
+            <img src="assets/pool.webp" width="960" height="1280" alt="Pileta exterior y novedades en Instagram de Costa Bonita" loading="lazy" decoding="async">
+            <span class="ig-badge" aria-hidden="true">IG ↗</span>
+            <div class="ig-meta">
+              <strong>Más fotos e historias</strong>
+              <span>Ver perfil oficial</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. CLUB HOUSE + MAPA INTERACTIVO EN VILLA DEL LAGO
          ==================================================================== -->
     <section class="section location-section" id="ubicacion" aria-labelledby="locTitle">
       <div class="shell">
         <div class="loc-grid">
           <div class="loc-visuals reveal-up">
-            <figure class="loc-feature">
-              <button class="media-slot" type="button" data-lb="assets/club-house-merienda.webp" data-cap="Meriendas y mesas preparadas en el Club House de Costa Bonita.">
-                <img src="assets/club-house-merienda.webp" width="1620" height="1215" alt="Medialunas, facturas y mesas en el Club House" loading="lazy" decoding="async">
-              </button>
-              <figcaption>Club House propio: horarios vigentes, carta y opciones para grupos se confirman directo con recepción.</figcaption>
-            </figure>
+            <!-- Zero-cost interactive Google Maps facade (loads iframe on tap) -->
+            <div class="map-frame" id="mapFrame">
+              <div class="map-facade" id="mapFacade">
+                <img src="assets/entorno-sierras.webp" width="960" height="540" alt="Entorno del lago San Roque y el valle de Punilla" loading="lazy" decoding="async">
+                <div class="map-facade-overlay">
+                  <span class="map-pin-pill">📍 Elpidio González 180 · Villa del Lago</span>
+                  <button class="btn btn-glow" id="loadMapBtn" type="button">Abrir mapa interactivo aquí</button>
+                  <span class="map-credit">Entorno del lago San Roque (no es vista desde el predio · Foto: <a href="https://commons.wikimedia.org/wiki/File:San_Roque,_C%C3%B3rdoba,_Argentina_05.jpg" target="_blank" rel="noopener">Jmmuguerza</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</span>
+                </div>
+              </div>
+            </div>
 
             <figure class="loc-feature">
-              <button class="media-slot" type="button" data-lb="assets/entorno-sierras.webp" data-cap="Entorno del lago San Roque y el valle de Punilla (no es vista desde el predio · Foto: Jmmuguerza, CC BY-SA 4.0 en Wikimedia Commons).">
-                <img src="assets/entorno-sierras.webp" width="1344" height="756" alt="Entorno del lago San Roque y el valle de Punilla" loading="lazy" decoding="async">
+              <button class="media-slot" type="button" data-lb="assets/club-house-merienda.webp" data-cap="Meriendas y mesas preparadas en el Club House de Costa Bonita.">
+                <img src="assets/club-house-merienda.webp" width="960" height="720" alt="Medialunas, facturas y mesas en el Club House" loading="lazy" decoding="async">
               </button>
-              <figcaption>Entorno del lago San Roque y el valle de Punilla (no es vista desde el predio · Foto: <a href="https://commons.wikimedia.org/wiki/File:San_Roque,_C%C3%B3rdoba,_Argentina_05.jpg" target="_blank" rel="noopener">Jmmuguerza</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> en Wikimedia Commons).</figcaption>
+              <figcaption>Club House propio: horarios vigentes, carta y opciones para grupos se confirman directo con recepción.</figcaption>
             </figure>
           </div>
 
@@ -556,8 +616,7 @@
 
             <div class="card-cta-row">
               <a class="btn btn-glow" href="https://www.google.com/maps?cid=7078067754213549778" target="_blank" rel="noopener">Cómo llegar en Google Maps ↗</a>
-              <a class="text-link-dark" href="https://www.instagram.com/costabonita.apartspa/" target="_blank" rel="noopener">Instagram ↗</a>
-              <a class="text-link-dark" href="https://www.facebook.com/costabonitabungalows" target="_blank" rel="noopener">Facebook ↗</a>
+              <a class="btn btn-outline-dark" id="shareWaBtn" href="https://wa.me/?text=Mir%C3%A1%20Costa%20Bonita%20Aparts%20%26%20Spa%20en%20Villa%20Carlos%20Paz%20frente%20al%20lago%20San%20Roque%3A%20https%3A%2F%2Fkadkinroman.github.io%2Fcosta-bonita-v2%2F" target="_blank" rel="noopener">Compartir por WhatsApp ↗</a>
             </div>
           </div>
         </div>
@@ -575,6 +634,13 @@
           <p class="sub-light">Elegí llegada, salida, cantidad de huéspedes y categoría. Se abre el borrador listo en tu WhatsApp con recepción (+54 3541 20-8728).</p>
 
           <form class="booking-form" id="bookingForm" action="https://wa.me/543541208728" method="get" target="_blank" novalidate>
+            <div class="quick-presets" aria-label="Cargar escapada rápida">
+              <span class="preset-label">Atajos rápidos:</span>
+              <button class="preset-chip" type="button" data-preset="finde">Finde en pareja (2)</button>
+              <button class="preset-chip" type="button" data-preset="familia">Escapada familiar (4)</button>
+              <button class="preset-chip" type="button" data-preset="semana">Semana serrana (2)</button>
+            </div>
+
             <div class="form-row">
               <label for="f-in">Llegada
                 <input id="f-in" name="llegada" type="date" required aria-describedby="err-in">
@@ -637,7 +703,7 @@
               <button class="btn btn-glow btn-lg" type="submit">Abrir WhatsApp con mi consulta →</button>
               <a class="text-link-dark" href="https://wa.me/543541208728?text=Hola%2C%20Costa%20Bonita.%20Quisiera%20consultar%20disponibilidad%20y%20tarifas." target="_blank" rel="noopener">Escribir sin fechas ↗</a>
             </div>
-            <p class="privacy-note">No guardamos tus datos ni enviamos mensajes automáticos: la consulta sale recién cuando tocás Enviar en tu WhatsApp.</p>
+            <p class="privacy-note">Consultá medios de pago, señas y tarifas actualizadas directo con recepción. No guardamos tus datos ni enviamos mensajes automáticos.</p>
           </form>
 
           <noscript>

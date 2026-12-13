@@ -1,15 +1,9 @@
 /* ==========================================================================
-   Costa Bonita Aparts & Spa — v2 Redesign (2026 Cross-Industry Motion)
+   Costa Bonita Aparts & Spa — v2 Redesign (60 FPS GPU-Optimized 2026)
    Palette: Midnight Azure (#080D12) · Glacial Cyan (#38C6D6)
             Sunset Coral (#E87A45) · Crisp Porcelain (#F7F8FA)
    Fonts:   Space Grotesk · Instrument Serif · Plus Jakarta Sans
    ========================================================================== */
-
-@property --glow-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
 
 :root {
   --night: #080D12;
@@ -276,16 +270,14 @@ h3 {
 }
 
 .btn-glass {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(14, 22, 30, 0.56);
+  border-color: rgba(255, 255, 255, 0.28);
   color: #fff;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 .btn-glass:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 .btn-dark {
@@ -355,10 +347,10 @@ h3 {
 }
 
 .site-header.is-scrolled {
-  background: rgba(8, 13, 18, 0.84);
+  background: rgba(8, 13, 18, 0.9);
   border-bottom-color: var(--line-light);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .header-inner {
@@ -457,8 +449,7 @@ h3 {
   padding: 0 13px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(8, 13, 18, 0.4);
-  backdrop-filter: blur(8px);
+  background: rgba(8, 13, 18, 0.64);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -466,8 +457,7 @@ h3 {
 }
 
 .mobile-nav {
-  background: rgba(8, 13, 18, 0.96);
-  backdrop-filter: blur(20px);
+  background: rgba(8, 13, 18, 0.97);
   border-top: 1px solid var(--line-light);
 }
 
@@ -590,10 +580,8 @@ h3 {
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(8, 13, 18, 0.48);
+  background: rgba(8, 13, 18, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   font-family: var(--font-head);
   font-size: 11.5px;
   font-weight: 600;
@@ -759,31 +747,24 @@ h3 {
   transition: transform 0.06s linear;
 }
 
-/* Layer 2 blooms from center capsule into full screen */
+/* Layer 2 blooms from center via 100% GPU-composited scale + opacity */
 .iris-layer-2 {
   z-index: 2;
-  clip-path: inset(
-    calc((1 - var(--p2, 0)) * 34%)
-    calc((1 - var(--p2, 0)) * 22%)
-    calc((1 - var(--p2, 0)) * 34%)
-    calc((1 - var(--p2, 0)) * 22%)
-    round calc((1 - var(--p2, 0)) * 180px)
-  );
-  opacity: clamp(0, calc(var(--p2, 0) * 4), 1);
+  inset: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  transform-origin: center center;
+  transform: scale(calc(0.46 + var(--p2, 0) * 0.56)) translate3d(0, calc((1 - var(--p2, 0)) * 28px), 0);
+  opacity: clamp(0, calc(var(--p2, 0) * 3.5), 1);
+  will-change: transform, opacity;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
 }
 
-.iris-layer-2 img {
-  transform: scale(calc(1.16 - var(--p2, 0) * 0.14));
-}
-
-/* Layer 3 wipes cleanly upward into panoramic Club House */
+/* Layer 3 glides smoothly upward on GPU compositor */
 .iris-layer-3 {
   z-index: 3;
-  clip-path: inset(calc((1 - var(--p3, 0)) * 100%) 0 0 0);
-}
-
-.iris-layer-3 img {
-  transform: scale(calc(1.12 - var(--p3, 0) * 0.1));
+  transform: translate3d(0, calc((1 - var(--p3, 0)) * 100%), 0);
+  will-change: transform;
 }
 
 .iris-vignette {
@@ -836,13 +817,12 @@ h3 {
   padding: 6px 13px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(8, 13, 18, 0.52);
-  backdrop-filter: blur(10px);
+  background: rgba(8, 13, 18, 0.74);
   font-family: var(--font-head);
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.65);
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  color: rgba(255, 255, 255, 0.72);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .iris-pill.is-on {
@@ -892,20 +872,18 @@ h3 {
   position: relative;
   border-radius: var(--radius-md);
   padding: 1.5px;
-  background: conic-gradient(
-    from var(--glow-angle),
-    rgba(56, 198, 214, 0.65) 0deg,
-    rgba(255, 255, 255, 0.12) 90deg,
-    rgba(232, 122, 69, 0.55) 180deg,
-    rgba(255, 255, 255, 0.12) 270deg,
-    rgba(56, 198, 214, 0.65) 360deg
+  background: linear-gradient(
+    135deg,
+    rgba(56, 198, 214, 0.62) 0%,
+    rgba(255, 255, 255, 0.1) 48%,
+    rgba(232, 122, 69, 0.56) 100%
   );
-  animation: spinGlow 7s linear infinite;
-  transition: transform 0.3s var(--ease-out);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
 }
 
 .glow-card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(56, 198, 214, 0.16);
 }
 
 .glow-card-inner {
@@ -998,15 +976,18 @@ h3 {
   transform: scale(1.08);
 }
 
+.marquee-gallery.is-offscreen .kinetic-rail {
+  animation-play-state: paused;
+}
+
 .tile-card span {
   position: absolute;
   left: 12px;
   bottom: 12px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(8, 13, 18, 0.66);
+  background: rgba(8, 13, 18, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
   color: #fff;
   font-size: 12.5px;
   font-weight: 600;
@@ -1133,9 +1114,8 @@ h3 {
   bottom: 16px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(8, 13, 18, 0.72);
+  background: rgba(8, 13, 18, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
   font-family: var(--font-head);
   font-size: 12px;
   font-weight: 600;
@@ -1201,9 +1181,8 @@ h3 {
 .glass-panel {
   padding: clamp(22px, 3vw, 32px);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(18, 30, 38, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1247,8 +1226,7 @@ h3 {
   overflow: hidden;
   transform-origin: top center;
   transform: scale(var(--stack-scale, 1));
-  filter: brightness(var(--stack-dim, 1));
-  transition: transform 0.12s linear, filter 0.12s linear;
+  will-change: transform;
 }
 
 .stack-card[data-stack-index="0"] { --i: 0; z-index: 1; }
@@ -1375,12 +1353,207 @@ h3 {
 }
 
 /* ==========================================================================
-   7. CLUB HOUSE + LOCATION
+   7. NATIVE INSTAGRAM REELS STRIP (@costabonita.apartspa)
+   ========================================================================== */
+.ig-section {
+  background: var(--night-soft);
+  color: #fff;
+}
+
+.ig-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 24px;
+  margin-bottom: clamp(26px, 4vw, 40px);
+}
+
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ig-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 13;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #131E29;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.3s var(--ease-out), border-color 0.25s ease;
+}
+
+.ig-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+}
+
+.ig-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-cinematic);
+}
+
+.ig-card:hover img {
+  transform: scale(1.06);
+}
+
+.ig-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 13, 18, 0.18) 0%, transparent 40%, rgba(8, 13, 18, 0.88) 100%);
+  pointer-events: none;
+}
+
+.ig-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(8, 13, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ig-meta {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ig-meta strong {
+  font-family: var(--font-head);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.ig-meta span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ==========================================================================
+   8. CLUB HOUSE + ZERO-COST INTERACTIVE GOOGLE MAP
    ========================================================================== */
 .location-section {
   background: var(--porcelain-soft);
   color: var(--ink);
   border-top: 1px solid var(--line-dark);
+}
+
+.map-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #101A23;
+  border: 1px solid var(--line-dark);
+  box-shadow: 0 14px 34px rgba(13, 21, 29, 0.08);
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.map-facade {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.map-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.56;
+}
+
+.map-facade-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(8, 13, 18, 0.35), rgba(8, 13, 18, 0.72));
+  color: #fff;
+}
+
+.map-pin-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(8, 13, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.map-credit {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 44ch;
+}
+
+.map-credit a {
+  text-decoration: underline;
+}
+
+/* Quick WhatsApp scenario presets */
+.quick-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.preset-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-mute);
+}
+
+.preset-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 21, 29, 0.18);
+  background: var(--porcelain);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.preset-chip:hover,
+.preset-chip.is-picked {
+  background: var(--night);
+  border-color: var(--night);
+  color: #fff;
 }
 
 .loc-grid {
@@ -1779,15 +1952,13 @@ html:not(.js) .booking-form {
   gap: 10px;
   padding: 12px 22px;
   border-radius: 999px;
-  background: rgba(8, 13, 18, 0.84);
-  border: 1px solid rgba(56, 198, 214, 0.42);
+  background: rgba(8, 13, 18, 0.92);
+  border: 1px solid rgba(56, 198, 214, 0.45);
   color: #fff;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
   transition: background-color 0.25s ease, transform 0.25s var(--ease-out);
 }
@@ -2017,6 +2188,20 @@ html.js .reveal-up.is-in {
   }
   .shell {
     width: calc(100% - 32px);
+  }
+  .ig-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 6px;
+  }
+  .ig-card {
+    flex: 0 0 66vw;
+    scroll-snap-align: start;
+  }
+  .map-frame {
+    aspect-ratio: 4 / 3;
   }
   .hide-xs {
     display: none;

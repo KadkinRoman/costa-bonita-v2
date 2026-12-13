@@ -154,6 +154,46 @@
     return v < 0 ? 0 : v > 1 ? 1 : v;
   }
 
+  /* Visibility flags so scroll math only runs for visible sections (60 FPS mobile) */
+  var heroEl = document.getElementById('hero');
+  var marqueeSection = document.getElementById('recorrido');
+  var stackSection = document.getElementById('alojamientos');
+  var irisActiveInView = true;
+  var manifestoActiveInView = true;
+  var stackActiveInView = true;
+
+  if ('IntersectionObserver' in window) {
+    var perfObs = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          var t = entry.target;
+          var vis = entry.isIntersecting;
+          if (t === irisStory) irisActiveInView = vis;
+          if (t === manifestoEl) manifestoActiveInView = vis;
+          if (t === stackSection) stackActiveInView = vis;
+          if (t === marqueeSection) {
+            marqueeSection.classList.toggle('is-offscreen', !vis);
+          }
+          if (t === heroEl) {
+            var activeVid = slides[currentSlide] ? slides[currentSlide].querySelector('video') : null;
+            if (activeVid) {
+              if (vis) {
+                var pr = activeVid.play();
+                if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+              } else {
+                activeVid.pause();
+              }
+            }
+          }
+        });
+      },
+      { rootMargin: '120px 0px' }
+    );
+    [irisStory, manifestoEl, stackSection, marqueeSection, heroEl].forEach(function (el) {
+      if (el) perfObs.observe(el);
+    });
+  }
+
   function onScrollFrame() {
     rafId = 0;
     var scrollY = window.scrollY || window.pageYOffset || 0;
@@ -167,8 +207,8 @@
 
     var vh = window.innerHeight || 800;
 
-    /* Iris scroll scrub */
-    if (irisStory) {
+    /* Iris scroll scrub (only when visible) */
+    if (irisStory && irisActiveInView) {
       var rect = irisStory.getBoundingClientRect();
       var travel = Math.max(1, irisStory.offsetHeight - vh);
       var p = clamp01(-rect.top / travel);
@@ -191,8 +231,8 @@
       }
     }
 
-    /* Kinetic word-by-word highlight */
-    if (manifestoEl && manifestoWords.length) {
+    /* Kinetic word-by-word highlight (only when visible) */
+    if (manifestoEl && manifestoWords.length && manifestoActiveInView) {
       var mRect = manifestoEl.getBoundingClientRect();
       var progress = clamp01((vh * 0.85 - mRect.top) / (vh * 0.62 + mRect.height * 0.35));
       var litCount = Math.round(progress * manifestoWords.length);
@@ -201,16 +241,14 @@
       }
     }
 
-    /* Sticky stacking cards depth compression */
-    if (stackCards.length > 1) {
+    /* Sticky stacking cards depth compression (pure GPU scale, only when visible) */
+    if (stackCards.length > 1 && stackActiveInView) {
       for (var s = 0; s < stackCards.length - 1; s++) {
         var nextRect = stackCards[s + 1].getBoundingClientRect();
         var currRect = stackCards[s].getBoundingClientRect();
         var overlap = clamp01((currRect.bottom - nextRect.top) / Math.max(1, currRect.height * 0.85));
-        var scale = 1 - overlap * 0.055;
-        var dim = 1 - overlap * 0.16;
+        var scale = 1 - overlap * 0.05;
         stackCards[s].style.setProperty('--stack-scale', scale.toFixed(4));
-        stackCards[s].style.setProperty('--stack-dim', dim.toFixed(3));
       }
     }
   }
@@ -279,7 +317,6 @@
   /* Floating dock visibility: hidden on Hero, Iris cinema & Inquiry */
   var dock = document.getElementById('floatingDock');
   var dockLink = document.getElementById('dockLink');
-  var heroEl = document.getElementById('hero');
   var inquiryEl = document.getElementById('consulta');
   var heroVisible = true;
   var irisVisible = false;
@@ -401,7 +438,24 @@
   }
 
   /* ========================================================================
-     6. WHATSAPP BOOKING BUILDER (CORDOBA TIMEZONE + VALIDATION)
+     5B. ZERO-COST INTERACTIVE GOOGLE MAP FACADE
+     ======================================================================== */
+  var loadMapBtn = document.getElementById('loadMapBtn');
+  var mapFrame = document.getElementById('mapFrame');
+  if (loadMapBtn && mapFrame) {
+    loadMapBtn.addEventListener('click', function () {
+      var iframe = document.createElement('iframe');
+      iframe.title = 'Mapa interactivo de Costa Bonita Aparts & Spa en Villa Carlos Paz';
+      iframe.loading = 'eager';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.src = 'https://maps.google.com/maps?q=Costa+Bonita+Aparts+%26+Spa,+Elpidio+Gonz%C3%A1lez+180,+Villa+Carlos+Paz&t=&z=15&ie=UTF8&iwloc=&output=embed';
+      mapFrame.innerHTML = '';
+      mapFrame.appendChild(iframe);
+    });
+  }
+
+  /* ========================================================================
+     6. WHATSAPP BOOKING BUILDER (CORDOBA TIMEZONE + PRESETS + VALIDATION)
      ======================================================================== */
   var form = document.getElementById('bookingForm');
   var inEl = document.getElementById('f-in');
@@ -609,6 +663,50 @@
       if (!el) return;
       el.addEventListener('input', refreshPreview);
       el.addEventListener('change', refreshPreview);
+    });
+
+    /* Quick Argentine getaway presets (next Friday / weekend) */
+    function getNextFridayISO(baseIso) {
+      var p = baseIso.split('-').map(Number);
+      var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+      var day = dt.getUTCDay(); // 5 = Friday
+      var diff = (5 - day + 7) % 7;
+      if (diff === 0) diff = 7;
+      dt.setUTCDate(dt.getUTCDate() + diff);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    var presetBtns = document.querySelectorAll('[data-preset]');
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-preset');
+        var fri = getNextFridayISO(getCordobaTodayISO());
+        if (mode === 'finde') {
+          inEl.value = fri;
+          outEl.min = addDaysISO(fri, 1);
+          outEl.value = addDaysISO(fri, 2);
+          if (paxEl) paxEl.value = '2';
+          if (catEl) catEl.value = 'Lofts 101 y 201';
+        } else if (mode === 'familia') {
+          inEl.value = fri;
+          outEl.min = addDaysISO(fri, 1);
+          outEl.value = addDaysISO(fri, 3);
+          if (paxEl) paxEl.value = '4';
+          if (catEl) catEl.value = 'Apart Familiar';
+        } else if (mode === 'semana') {
+          var mon = addDaysISO(fri, 3);
+          inEl.value = mon;
+          outEl.min = addDaysISO(mon, 1);
+          outEl.value = addDaysISO(mon, 4);
+          if (paxEl) paxEl.value = '2';
+          if (catEl) catEl.value = 'Apart con cocina';
+        }
+        presetBtns.forEach(function (b) { b.classList.toggle('is-picked', b === btn); });
+        setFieldError(inEl, errIn, '');
+        setFieldError(outEl, errOut, '');
+        setFieldError(paxEl, errPax, '');
+        refreshPreview();
+      });
     });
 
     document.querySelectorAll('.pick-unit').forEach(function (btn) {
