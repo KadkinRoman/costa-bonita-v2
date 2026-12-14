@@ -105,26 +105,30 @@
          ==================================================================== -->
     <section class="hero" id="hero" aria-labelledby="heroTitle">
       <div class="hero-stage" id="heroStage">
-        <!-- Scene 0: Google Flow live aerial video of Villa Carlos Paz & San Roque -->
+        <!-- Scene 0: NEW Google Flow Omni 1.2 Flash drone flight over Lago San Roque & Villa del Lago -->
         <div class="hero-slide is-active" data-slide="0">
-          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-label="Vista aérea animada de la costanera de Villa Carlos Paz y el lago San Roque">
+          <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp" aria-label="Vuelo aéreo suave sobre el lago San Roque y Villa del Lago en Villa Carlos Paz">
+            <source src="assets/san-roque-drone-flow.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <!-- Scene 1: NEW Google Flow Omni 1.2 Flash glide along turquoise Costanera bay -->
+        <div class="hero-slide" data-slide="1">
+          <video class="hero-video" muted loop playsinline preload="none" poster="assets/carlos-paz-costanera.webp" aria-label="Recorrido aéreo sobre la bahía turquesa y la costanera de Villa Carlos Paz">
+            <source src="assets/carlos-paz-bay-flow.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <!-- Scene 2: Google Flow lakeside waterfront view -->
+        <div class="hero-slide" data-slide="2">
+          <video class="hero-video" muted loop playsinline preload="none" poster="assets/carlos-paz-city.webp" aria-label="Vista panorámica animada de la costanera y el lago San Roque">
             <source src="assets/carlos-paz-flow.mp4" type="video/mp4">
           </video>
         </div>
 
-        <!-- Scene 1: Turquoise Costanera bay with cinematic pan -->
-        <div class="hero-slide" data-slide="1">
-          <img class="hero-pan-a" src="assets/carlos-paz-costanera.webp" width="1198" height="897" alt="Bahía turquesa y costanera de Villa Carlos Paz sobre el lago San Roque" loading="lazy" decoding="async">
-        </div>
-
-        <!-- Scene 2: Wide aerial panorama of Lago San Roque & Sierras -->
-        <div class="hero-slide" data-slide="2">
-          <img class="hero-pan-b" src="assets/carlos-paz-aerial.webp" width="1280" height="720" alt="Panorámica aérea del lago San Roque, Villa del Lago y las sierras de Córdoba" loading="lazy" decoding="async">
-        </div>
-
         <!-- Scene 3: Seamless live video of real Costa Bonita terrace & hammock -->
         <div class="hero-slide" data-slide="3">
-          <video class="hero-video hero-video-terrace" autoplay muted loop playsinline preload="none" poster="assets/terraza-hamaca.webp" aria-label="Hamaca real en la terraza de Costa Bonita frente al lago San Roque">
+          <video class="hero-video hero-video-terrace" muted loop playsinline preload="none" poster="assets/terraza-hamaca.webp" aria-label="Hamaca real en la terraza de Costa Bonita frente al lago San Roque">
             <source src="assets/terraza-hamaca-loop.mp4" type="video/mp4">
           </video>
         </div>
@@ -156,7 +160,7 @@
         <div class="hero-timeline blur-in" style="--d: 0.66s" role="tablist" aria-label="Escenas de Villa Carlos Paz y Costa Bonita">
           <button class="tl-item is-active" type="button" role="tab" aria-selected="true" data-goto-slide="0">
             <span class="tl-bar"><i class="tl-fill"></i></span>
-            <span class="tl-label">01 Costanera</span>
+            <span class="tl-label">01 San Roque</span>
           </button>
           <button class="tl-item" type="button" role="tab" aria-selected="false" data-goto-slide="1">
             <span class="tl-bar"><i class="tl-fill"></i></span>
@@ -164,7 +168,7 @@
           </button>
           <button class="tl-item" type="button" role="tab" aria-selected="false" data-goto-slide="2">
             <span class="tl-bar"><i class="tl-fill"></i></span>
-            <span class="tl-label">03 Sierras</span>
+            <span class="tl-label">03 Costanera</span>
           </button>
           <button class="tl-item" type="button" role="tab" aria-selected="false" data-goto-slide="3">
             <span class="tl-bar"><i class="tl-fill"></i></span>
