@@ -693,7 +693,7 @@ h3 {
 }
 
 .tl-item.is-active .tl-fill {
-  animation: tlFill 7.4s linear forwards;
+  animation: tlFill 5.2s linear forwards;
 }
 
 .tl-item.is-done .tl-fill {

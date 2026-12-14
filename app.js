@@ -17,7 +17,7 @@
   var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
   var tlItems = Array.prototype.slice.call(document.querySelectorAll('.tl-item'));
   var currentSlide = 0;
-  var SLIDE_MS = 7400;
+  var SLIDE_MS = 5200;
   var slideTimer = 0;
   var preloadTimer = 0;
 
