@@ -15,9 +15,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23080D12'/%3E%3Cpath d='M6 21c3.5-3 6.5-3 10 0s6.5 3 10-1' stroke='%2338C6D6' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='11' r='3.2' fill='%23E87A45'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-poster.webp?v=4" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
@@ -105,31 +105,31 @@
          ==================================================================== -->
     <section class="hero" id="hero" aria-labelledby="heroTitle">
       <div class="hero-stage" id="heroStage">
-        <!-- Scene 0: NEW Google Flow Omni 1.2 Flash drone flight over Lago San Roque & Villa del Lago -->
+        <!-- Scene 0: NEW Google Flow Omni 1.2 Flash 1080p drone glide over sunlit Costanera & Lago San Roque -->
         <div class="hero-slide is-active" data-slide="0">
-          <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp" aria-label="Vuelo aéreo suave sobre el lago San Roque y Villa del Lago en Villa Carlos Paz">
-            <source src="assets/san-roque-drone-flow.mp4" type="video/mp4">
+          <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp?v=4" aria-label="Vuelo aéreo luminoso sobre la Costanera y el lago San Roque en Villa Carlos Paz">
+            <source src="assets/hero-v4-costanera.mp4" type="video/mp4">
           </video>
         </div>
 
-        <!-- Scene 1: NEW Google Flow Omni 1.2 Flash glide along turquoise Costanera bay -->
+        <!-- Scene 1: VERIFIED Google Flow 1080p aerial hover over real Villa del Lago bay & SUPs -->
         <div class="hero-slide" data-slide="1">
-          <video class="hero-video" muted loop playsinline preload="none" poster="assets/carlos-paz-costanera.webp" aria-label="Recorrido aéreo sobre la bahía turquesa y la costanera de Villa Carlos Paz">
-            <source src="assets/carlos-paz-bay-flow.mp4" type="video/mp4">
+          <video class="hero-video" muted loop playsinline preload="none" poster="assets/villa-del-lago-poster.webp" aria-label="Vista aérea real de la bahía de Villa del Lago y el lago San Roque con tablas de SUP">
+            <source src="assets/hero-v5-villadellago.mp4" type="video/mp4">
           </video>
         </div>
 
-        <!-- Scene 2: Google Flow lakeside waterfront view -->
+        <!-- Scene 2: VERIFIED Google Flow 1080p gimbal glide at real Costa Bonita outdoor pool -->
         <div class="hero-slide" data-slide="2">
-          <video class="hero-video" muted loop playsinline preload="none" poster="assets/carlos-paz-city.webp" aria-label="Vista panorámica animada de la costanera y el lago San Roque">
-            <source src="assets/carlos-paz-flow.mp4" type="video/mp4">
+          <video class="hero-video hero-video-pool" muted loop playsinline preload="none" poster="assets/pool.webp?v=5" aria-label="Pileta exterior real de Costa Bonita con cascada de piedra, palmera y agua turquesa">
+            <source src="assets/hero-v5-pool.mp4?v=2" type="video/mp4">
           </video>
         </div>
 
-        <!-- Scene 3: Seamless live video of real Costa Bonita terrace & hammock -->
+        <!-- Scene 3: Google Flow Omni 1.2 Flash 1080p Steadicam glide from sunlit interior toward Lago San Roque window -->
         <div class="hero-slide" data-slide="3">
-          <video class="hero-video hero-video-terrace" muted loop playsinline preload="none" poster="assets/terraza-hamaca.webp" aria-label="Hamaca real en la terraza de Costa Bonita frente al lago San Roque">
-            <source src="assets/terraza-hamaca-loop.mp4" type="video/mp4">
+          <video class="hero-video hero-video-window" muted loop playsinline preload="none" poster="assets/vista.webp?v=4" aria-label="Recorrido suave desde el interior del apart hacia el ventanal abierto al lago San Roque">
+            <source src="assets/hero-v4-window.mp4" type="video/mp4">
           </video>
         </div>
       </div>
@@ -160,19 +160,19 @@
         <div class="hero-timeline blur-in" style="--d: 0.66s" role="tablist" aria-label="Escenas de Villa Carlos Paz y Costa Bonita">
           <button class="tl-item is-active" type="button" role="tab" aria-selected="true" data-goto-slide="0">
             <span class="tl-bar"><i class="tl-fill"></i></span>
-            <span class="tl-label">01 San Roque</span>
+            <span class="tl-label">01 Costanera</span>
           </button>
           <button class="tl-item" type="button" role="tab" aria-selected="false" data-goto-slide="1">
             <span class="tl-bar"><i class="tl-fill"></i></span>
-            <span class="tl-label">02 Bahía</span>
+            <span class="tl-label">02 La bahía</span>
           </button>
           <button class="tl-item" type="button" role="tab" aria-selected="false" data-goto-slide="2">
             <span class="tl-bar"><i class="tl-fill"></i></span>
-            <span class="tl-label">03 Costanera</span>
+            <span class="tl-label">03 La pileta</span>
           </button>
           <button class="tl-item" type="button" role="tab" aria-selected="false" data-goto-slide="3">
             <span class="tl-bar"><i class="tl-fill"></i></span>
-            <span class="tl-label">04 Tu terraza</span>
+            <span class="tl-label">04 Tu ventana</span>
           </button>
         </div>
       </div>
@@ -184,9 +184,9 @@
     <section class="iris-story" id="historia" aria-labelledby="irisHeading">
       <div class="iris-sticky">
         <div class="iris-viewport">
-          <!-- Layer 1: Villa Carlos Paz & San Roque -->
+          <!-- Layer 1: Bright 2K sunlit Villa Carlos Paz Costanera & San Roque -->
           <div class="iris-layer iris-layer-1">
-            <img src="assets/carlos-paz-aerial.webp" width="1800" height="1013" alt="Lago San Roque y Villa Carlos Paz desde el aire" loading="eager" decoding="async">
+            <img src="assets/carlos-paz-aerial.webp?v=4" width="2048" height="1152" alt="Lago San Roque y costanera soleada de Villa Carlos Paz desde el aire" loading="eager" decoding="async">
           </div>
 
           <!-- Layer 2: Real terrace revealed via expanding iris capsule -->
